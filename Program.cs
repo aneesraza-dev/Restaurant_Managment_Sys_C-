@@ -3,6 +3,8 @@ using System;
 using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using Microsoft.Data.SqlClient;
+using dbconnection;
 class printer {
     public void print()
     {
@@ -68,29 +70,27 @@ Change        : Rs.0
         }
     }
 }
+
+
+
 class Program
 {
    
     static void Main()
     {
-        Console.WriteLine("================================");
-        Console.WriteLine("   RESTAURANT POS - PRINTER TEST");
-        Console.WriteLine("================================");
-
-        Console.WriteLine("Press 1 to print Reciept");
-        int choice = int.Parse(Console.ReadLine());
-
-        if (choice == 1)
-        {
-            printer p = new printer();
-            p.print();
-        }
-        else {
-            Console.WriteLine("Select Correct option");
-        }
 
 
-            Console.WriteLine("\nPress any key to exit...");
+        var connection = databaseConnection.databaseConnection();
+        connection.Open();
+        Console.WriteLine("Database Connected Sucessfully!");
+        connection.Close();
+
+
         Console.ReadKey();
+
+
+
+
+
     }
 }
