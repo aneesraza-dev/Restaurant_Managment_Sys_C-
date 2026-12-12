@@ -6,9 +6,12 @@ namespace dbconnection {
 public class databaseConnection
 {
 		private static string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=restaurant_management_sys_db;TrustServerCertificate=true;";	
-	public static SqlConnection databaseConnection()
+	public  SqlConnection  getconnection()
 	{
-		return new SqlConnection(connectionString);
+
+			SqlConnection obj = new SqlConnection(connectionString);
+
+			return obj;
 
 	}
 
