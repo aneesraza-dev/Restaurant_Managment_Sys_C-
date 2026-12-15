@@ -144,7 +144,7 @@ class Program
 
                 if (reader.Read())
                 {
-                Restaurant_Managment_Sys.components.category categorycomponent = new category(reader);
+                Restaurant_Managment_Sys.components.Category categorycomponent = new Category(reader);
 
                    
                 }
